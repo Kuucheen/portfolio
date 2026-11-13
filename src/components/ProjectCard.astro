@@ -21,6 +21,7 @@ interface Props {
 	description: string;
 	imageSrc: string;
 	imageAlt: string;
+	imageAspectRatio?: string;
 	href?: string;
 	tags?: ProjectTag[];
 	class?: string;
@@ -31,6 +32,7 @@ const {
 	description,
 	imageSrc,
 	imageAlt,
+	imageAspectRatio,
 	href,
 	tags = [],
 	class: className = '',
@@ -64,7 +66,9 @@ const getTagColorClass = (tag: ProjectTag) =>
 			rel="noopener noreferrer"
 		>
 			<figure class="project-card-image relative">
-				<img src={imageSrc} alt={imageAlt} />
+				<div class="w-full shrink-0 overflow-hidden" style={{ aspectRatio: imageAspectRatio }}>
+					<img src={imageSrc} alt={imageAlt} />
+				</div>
 				<span
 					class="absolute top-3 right-3 grid size-8 place-items-center text-base text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
 					aria-hidden="true"
@@ -89,7 +93,9 @@ const getTagColorClass = (tag: ProjectTag) =>
 	) : (
 		<article class:list={['card project-card bg-zinc-900 w-full overflow-hidden', className]}>
 			<figure class="project-card-image">
-				<img src={imageSrc} alt={imageAlt} />
+				<div class="w-full shrink-0 overflow-hidden" style={{ aspectRatio: imageAspectRatio }}>
+					<img src={imageSrc} alt={imageAlt} />
+				</div>
 			</figure>
 			<div class="card-body project-card-body">
 				<h2 class="card-title flex-wrap">
