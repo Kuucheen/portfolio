@@ -7,7 +7,7 @@ import { SITE_TITLE } from '../consts';
 interface Website {
 	name: string;
 	url: string;
-	favicon: string;
+	favicon?: string;
 }
 
 interface WebsiteGroup {
@@ -23,67 +23,54 @@ const websiteGroups: WebsiteGroup[] = [
 		description:
 			'Live events, conflicts, situational awareness, satellite imagery, and natural hazards worldwide.',
 		websites: [
-            {
-                name: 'OSIRIS',
-                url: 'https://osirisai.live',
-                favicon: 'https://osirisai.live/favicon.ico',
-            },
+			{
+				name: 'OSIRIS',
+				url: 'https://osirisai.live',
+			},
 			{
 				name: 'Conflictly',
 				url: 'https://www.conflictly.app/dashboard',
-				favicon: 'https://www.conflictly.app/icons/icon-48x48.png',
 			},
 			{
 				name: 'Monitor the Situation',
 				url: 'https://monitor-the-situation.com/western-europe',
-				favicon: 'https://monitor-the-situation.com/favicon-48x48.png',
 			},
 			{
 				name: 'Polymarket Monitoring',
 				url: 'https://glint.trade/terminal',
-				favicon: 'https://glint.trade/favicon.svg',
 			},
 			{
 				name: 'World Monitor',
 				url: 'https://www.worldmonitor.app',
-				favicon: 'https://www.google.com/s2/favicons?domain=worldmonitor.app&sz=64',
 			},
 			{
 				name: 'liveuamap',
 				url: 'https://liveuamap.com/',
-				favicon: 'https://liveuamap.com/favicon.ico',
 			},
 			{
 				name: 'High Quality Satellites Images',
 				url: 'https://satellites.pro/',
-				favicon: 'https://api.google-maps.pro/favicon.ico'
 			},
 			{
 				name: 'Mapillary',
 				url: 'https://www.mapillary.com/app/',
-				favicon: 'https://www.google.com/s2/favicons?domain=mapillary.com&sz=64'
 			},
 			{
 				name: 'World Imagery Wayback',
 				url: 'https://livingatlas.arcgis.com/wayback',
-				favicon: 'https://livingatlas.arcgis.com/wayback/esri-favicon-light-32.png',
 			},
 			{
 				name: 'Live Wildfires',
 				url: 'https://firms.modaps.eosdis.nasa.gov/map',
-				favicon: 'https://firms.modaps.eosdis.nasa.gov/images/touch/icon-192x192.png',
 			},
 			{
 				name: 'Radio Garden',
 				url: 'https://radio.garden/',
-				favicon: 'https://radio.garden/icons/favicon.png'
 			},
 			{
 				name: 'Thingful Sensors',
 				url: 'https://thingful.net/',
-				favicon: 'https://thingful.net/favicon-96x96.png'
-			}
-
+			},
 		],
 	},
 	{
@@ -93,24 +80,20 @@ const websiteGroups: WebsiteGroup[] = [
 			{
 				name: 'Privacy Guides',
 				url: 'https://www.privacyguides.org/en/',
-				favicon: 'https://www.privacyguides.org/en/assets/brand/logos/png/favicon-32x32.png'
 			},
 			{
 				name: 'Inteltechniques',
 				url: 'https://inteltechniques.com/links.html',
-				favicon: 'https://www.google.com/s2/favicons?domain=inteltechniques.com&sz=64'
 			},
 			{
 				name: 'Surveillance Self-Defense',
 				url: 'https://ssd.eff.org/',
-				favicon: 'https://ssd.eff.org/favicon.ico'
 			},
 			{
 				name: 'Privsec',
 				url: 'https://privsec.dev/tags/',
-				favicon: 'https://privsec.dev/apple-touch-icon.png'
 			},
-		]
+		],
 	},
 	{
 		name: 'Website analysis',
@@ -119,34 +102,28 @@ const websiteGroups: WebsiteGroup[] = [
 			{
 				name: 'Web-Check',
 				url: 'https://web-check.xyz/',
-				favicon: 'https://web-check.xyz/favicon.svg'
 			},
 			{
 				name: 'Shodan',
 				url: 'https://shodan.io/',
-				favicon: 'https://www.shodan.io/static/img/favicon-60c1b1cd.png'
 			},
 			{
 				name: 'Censys',
 				url: 'https://search.censys.io/',
-				favicon: 'https://search.censys.io/static/img/apple-touch-icon.png'
 			},
 			{
 				name: 'Odin',
 				url: 'https://search.odin.io/',
-				favicon: 'https://search.odin.io/favicon.ico'
 			},
 			{
 				name: 'Leakix',
 				url: 'https://leakix.net/',
-				favicon: 'https://leakix.net/public/img/favicon/apple-touch-icon.png'
 			},
 			{
 				name: 'DNS Dumpster',
 				url: 'https://dnsdumpster.com/',
-				favicon: 'https://www.google.com/s2/favicons?domain=dnsdumpster.com&sz=64'
 			},
-		]
+		],
 	},
 	// {
 	// 	name: 'Email search',
@@ -155,25 +132,25 @@ const websiteGroups: WebsiteGroup[] = [
 	// 		{
 	// 			name: 'Have I Been Pwned',
 	// 			url: 'https://haveibeenpwned.com/',
-	// 			favicon: 'https://haveibeenpwned.com/favicon.ico',
 	// 		},
 	// 		{
 	// 			name: 'Epieos',
 	// 			url: 'https://epieos.com/',
-	// 			favicon: 'https://www.google.com/s2/favicons?domain=epieos.com&sz=64',
 	// 		},
 	// 	],
 	// },
 ];
 
 const getHostname = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const getFaviconUrl = (url: string) =>
+	`https://www.google.com/s2/favicons?domain=${encodeURIComponent(getHostname(url))}&sz=64`;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`OSINT | ${SITE_TITLE}`}
+			title={SITE_TITLE}
 			description="A grouped collection of useful osint websites and research tools."
 		/>
 	</head>
@@ -221,7 +198,7 @@ const getHostname = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 												<span class="grid size-11 shrink-0 place-items-center rounded-xl border border-white/10 p-2">
 													<img
 														class="size-7 rounded-sm object-contain"
-														src={website.favicon}
+														src={website.favicon ?? getFaviconUrl(website.url)}
 														alt=""
 													width="28"
 													height="28"

@@ -7,7 +7,7 @@ import AsciiNoiseCanvas from '../../components/AsciiNoiseCanvas.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_TITLE } from '../../consts';
 import goAlgorithmsImage from '../../assets/blog-images/algorithms.svg';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -18,7 +18,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={SITE_TITLE}
+			description="Notes on Go algorithms, software development, and other write-ups by Kuchen."
+		/>
 		<style>
 			main {
 				width: 960px;
@@ -155,7 +158,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 
 				<div class="mt-3 mb-5">
 					<h2 class="text-center text-2xl">Other blogs</h2>
-
 				</div>
 
 				<ul>
@@ -164,7 +166,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 							<li>
 								<a href={`/blog/${post.id}/`}>
 									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
+										<Image width={720} height={360} src={post.data.heroImage} alt={post.data.title} />
 									)}
 									<h4 class="title">{post.data.title}</h4>
 									<p class="date">
