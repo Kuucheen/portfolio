@@ -52,6 +52,17 @@ const projects = [
 			{ label: 'Utility', color: 'warning' },
 		],
 	},
+	{
+		title: 'BGM',
+		description: 'An unofficial GitHub app for Android and iOS',
+		imageSrc: '/projects/bgm.png',
+		imageAlign: 'top',
+		imageAlt: 'BGM project preview',
+		href: 'https://github.com/Kuucheen/BGM',
+		tags: [
+			{ label: 'Mobile', color: 'success' },
+		],
+	},
 	// {
 	// 	title: 'gif-to-plymouth',
 	// 	description: 'Turn any animated GIF into a Linux Plymouth boot splash theme.  ',
@@ -114,6 +125,15 @@ const projects = [
 				display: grid;
 				grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
 				gap: 1.5rem;
+			}
+
+			/* Center the last card when it is alone in its row. */
+			@media (min-width: 821px) {
+				.projects > :global(:last-child:nth-child(odd)) {
+					grid-column: 1 / -1;
+					justify-self: center;
+					width: calc(50% - 0.5rem);
+				}
 			}
 
 			@media (max-width: 820px) {
