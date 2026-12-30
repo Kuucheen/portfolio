@@ -1,0 +1,30 @@
+---
+import UnlistedPage from '../../layouts/UnlistedPage.astro';
+---
+
+<UnlistedPage
+	title="Video Uploader"
+	description="A private tool that uploads its owner's own videos to YouTube."
+>
+	<p>
+		Video Uploader is a small private tool. It runs on my own computer and uploads videos I made myself to my own
+		YouTube channel, on a schedule.
+	</p>
+
+	<h2>What it does</h2>
+	<ul>
+		<li>Uploads a finished video with its title and description, and sets the time it goes public.</li>
+		<li>Checks afterwards whether the video is online.</li>
+	</ul>
+
+	<h2>Who can use it</h2>
+	<p>
+		Only me. There is no sign-up, no download and no public version, and it does not work with anybody else's account.
+	</p>
+
+	<h2>Data</h2>
+	<p>
+		It uses YouTube API Services with my own Google account. The{' '}
+		<a href="/video-uploader/privacy/">privacy policy</a> explains what it reads and stores.
+	</p>
+</UnlistedPage>

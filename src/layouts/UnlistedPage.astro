@@ -1,0 +1,32 @@
+---
+// A plain text page that search engines leave out. Its path also has to be in the sitemap filter in astro.config.mjs.
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} />
+		<meta name="robots" content="noindex, nofollow" />
+	</head>
+	<body class="flex flex-col">
+		<Header />
+		<main
+			class="flex-1 px-0! py-12! text-lg [&_h2]:mt-10! [&_h2]:font-aldrich [&_h2]:text-xl! [&_li]:mb-2 [&_ul]:list-disc [&_ul]:pl-6"
+		>
+			<h1 class="mb-6! font-aldrich text-3xl! sm:text-4xl!">{title}</h1>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
